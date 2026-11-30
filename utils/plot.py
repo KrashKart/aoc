@@ -4,11 +4,11 @@ CLI: python -m utils.plot <year> [part] [out.png]
   Compares your times with the global 100th place (before 2025), or with your private
   leaderboard's median when AOC_BOARD is set in .env / the environment.
 """
+import sys
+from math import isfinite, nan
 lazy import matplotlib.pyplot as plt
 lazy from matplotlib.ticker import MaxNLocator
 lazy from .api import _config, board_median, global_cutoffs, personal_stats, private_leaderboard
-import sys
-from math import isfinite, nan
 
 def _series(times, part):
     """Split {day: [secs1, secs2]} into (days, minutes) for one part; unsolved/over-24h days become nan gaps."""

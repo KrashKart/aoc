@@ -5,10 +5,10 @@ set, else from your self page, where anything over 24h has no time and shows as 
 
 CLI: python -m utils.progress
 """
-lazy from .plot import plot_parts
+import re
 from .api import _config, days_in, personal_stats, private_leaderboard, star_times, unlocked
 from .core import ROOT
-import re
+lazy from .plot import plot_parts
 
 GOLD, SILVER, OPEN, LOCKED, BG, FG = "#f5c518", "#c0c0c0", "#3a3a52", "#23233a", "#0f0f23", "#e6e6e6"
 BADGES = ROOT / "badges"

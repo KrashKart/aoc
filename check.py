@@ -8,7 +8,6 @@ Usage: python check.py [years...] [days...]
        check.py 5          day 5 of every year
 Never touches the network: fill answers.json with `python -m utils.api answers <year>`.
 """
-lazy import ctypes
 import json
 import os
 import re
@@ -16,6 +15,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+lazy import ctypes
 
 ROOT = Path(__file__).resolve().parent
 PART_RE = re.compile(r"^Part ([12]): (.*?)\s*$", re.M)

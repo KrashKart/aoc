@@ -1,3 +1,4 @@
+import os
 import re
 import sys
 import time
@@ -19,31 +20,32 @@ def infer_day():
     """Return the day from the running script's folder name (2024/day_07/day_07.py -> 7)."""
     return int(_DAY_RE.search(Path(sys.argv[0]).resolve().parent.name)[0])
 
-def input_path(day=None, year=None, isTest=False, name=None):
-    """Return <year>/day_XX/<file>.txt, where file is name, else "test" if isTest, else "day_XX".
-
-    day and year default to the running script's.
-    """
+def input_path(day=None, year=None, name=None):
+    """Return <year>/day_XX/<name or day_XX>.txt; day and year default to the running script's."""
     d = f"day_{day or infer_day():02}"
-    return ROOT / str(year or infer_year()) / d / f"{name or ('test' if isTest else d)}.txt"
+    return ROOT / str(year or infer_year()) / d / f"{name or d}.txt"
 
-def readFile(day=None, year=None, splitOn="", isTest=False, toStrip=True, toList=True, name=None):
+def _source(day, year, name):
+    """input_path, with the test file chosen by `aoc run --test` (AOC_TEST) in place of the real input."""
+    return input_path(day, year, name or os.environ.get("AOC_TEST"))
+
+def readFile(day=None, year=None, splitOn="", toStrip=True, toList=True, name=None):
     """Read an input file into a list of lines.
 
-    day/year/isTest/name: pick the file (see input_path).
+    day/year/name: pick the file (see input_path); `aoc run -t` reads test.txt instead.
     toStrip: strip each line. splitOn: split each line on this string (r"\\w" splits on any whitespace).
     toList: turn each unsplit line into a list of characters.
     """
-    lines = input_path(day, year, isTest, name).read_text(encoding="utf-8-sig").splitlines()
+    lines = _source(day, year, name).read_text(encoding="utf-8-sig").splitlines()
     if toStrip:
         lines = [l.strip() for l in lines]
     if splitOn:
         return [l.split() for l in lines] if splitOn == r"\w" else [l.split(splitOn) for l in lines]
     return [list(l) for l in lines] if toList else lines
 
-def readRaw(day=None, year=None, isTest=False, name=None):
+def readRaw(day=None, year=None, name=None):
     """Return the whole input file as one string without the trailing newline."""
-    return input_path(day, year, isTest, name).read_text(encoding="utf-8-sig").rstrip("\n")
+    return _source(day, year, name).read_text(encoding="utf-8-sig").rstrip("\n")
 
 def blocks(text):
     """Split text into the chunks separated by blank lines."""
