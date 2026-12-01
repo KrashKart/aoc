@@ -1,5 +1,5 @@
 from functools import cache
-from utils import ints, printParts, readFile, timeFunction
+from utils import printParts, readFile, timeFunction
 
 @cache
 def arrangements(s, g):
@@ -15,7 +15,7 @@ def arrangements(s, g):
 
 @timeFunction
 def main():
-    rows = [(s, tuple(ints(r))) for s, r in readFile(splitOn=" ")]
+    rows = [(s, tuple(map(int, r.split(",")))) for s, r in readFile(splitOn=" ")]
     one = sum(arrangements(s, g) for s, g in rows)
     two = sum(arrangements("?".join([s] * 5), g * 5) for s, g in rows)
     printParts(one, two)

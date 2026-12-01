@@ -1,9 +1,9 @@
 from collections import defaultdict
-from utils import blocks, printParts, readRaw, timeFunction
+from utils import printParts, readRaw, timeFunction
 
 @timeFunction
 def main():
-    init, gl = blocks(readRaw())
+    init, gl = readRaw().split("\n\n")
     vals = {k: int(v) for k, v in (l.split(": ") for l in init.splitlines())}
     gates = {c: (a, op, b) for a, op, b, _, c in map(str.split, gl.splitlines())}
 

@@ -59,22 +59,30 @@ def _set_block(text, name, body, heading):
     mark = re.compile(rf"<!-- {name} -->.*?<!-- /{name} -->", re.S)
     return mark.sub(lambda _: block, text) if mark.search(text) else f"{text.rstrip()}\n\n# {heading}\n{block}\n"
 
+def _block_lines(text, name):
+    """{year: line} for the image lines already in the <!-- name --> block."""
+    m = re.search(rf"<!-- {name} -->\n(.*?)\n?<!-- /{name} -->", text, re.S)
+    return {int(y[1]): l for l in (m[1].splitlines() if m else []) if (y := re.match(r"!\[(\d{4})", l))}
+
 def update_readme(years=None):
-    """Write each year's badge and times chart, then refresh the README progress and times blocks (newest year first)."""
-    years = sorted(years or all_years(), reverse=True)
+    """Write the given years' badges and times charts (default: every year), then refresh just their lines in the
+    README progress and times blocks, keeping the other years' lines (newest year first)."""
+    years = sorted(all_years() if years is None else years, reverse=True)
     BADGES.mkdir(exist_ok=True)
     src = "private leaderboard" if _config("AOC_BOARD", False) else "self page, >24h shown as gaps"
-    badges, charts = [], []
+    readme = ROOT / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    badges, charts = _block_lines(text, "progress"), _block_lines(text, "times")
     for y in years:
         (BADGES / f"{y}.svg").write_text(badge_svg(y, *(s := stars(y))), encoding="utf-8")
-        badges.append(f"![{y}: {2 * s[0] + s[1]}/{s[3]} stars](badges/{y}.svg)  ")
+        badges[y] = f"![{y}: {2 * s[0] + s[1]}/{s[3]} stars](badges/{y}.svg)  "
         print(f"  {y}: {s[0]} gold, {s[1]} silver, {2 * s[0] + s[1]}/{s[2]} unlocked, {s[3]} total", flush=True)
         plot_parts(times(y), f"{y} completion times", BADGES / f"times_{y}.png")
-        charts.append(f"![{y} Part 1 and 2 completion times](badges/times_{y}.png)")
+        charts[y] = f"![{y} Part 1 and 2 completion times](badges/times_{y}.png)"
         print(f"  chart: badges/times_{y}.png ({src})", flush=True)
-    readme = ROOT / "README.md"
-    text = _set_block(readme.read_text(encoding="utf-8"), "progress", "\n".join(badges), "Progress by Year")
-    readme.write_text(_set_block(text, "times", "\n".join(charts), "Completion Times by Year"), encoding="utf-8")
+    join = lambda lines: "\n".join(lines[y] for y in sorted(lines, reverse=True))
+    text = _set_block(text, "progress", join(badges), "Progress by Year")
+    readme.write_text(_set_block(text, "times", join(charts), "Completion Times by Year"), encoding="utf-8")
 
 def main():
     try:

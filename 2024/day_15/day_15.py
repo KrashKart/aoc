@@ -1,4 +1,4 @@
-from utils import DIRMAP, blocks, printParts, readRaw, timeFunction
+from utils import DIRMAP, printParts, readRaw, timeFunction
 
 WIDEN = str.maketrans({"#": "##", ".": "..", "O": "[]", "@": "@."})
 
@@ -28,7 +28,7 @@ def gps(rows, moves):
 
 @timeFunction
 def main():
-    rows, moves = blocks(readRaw())
+    rows, moves = readRaw().split("\n\n")
     moves = moves.replace("\n", "")
     printParts(gps(rows, moves), gps(rows.translate(WIDEN), moves))
 

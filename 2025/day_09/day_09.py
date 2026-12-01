@@ -1,9 +1,9 @@
 from itertools import combinations, pairwise
-from utils import Grid, bfs, ints, printParts, readFile, timeFunction
+from utils import Grid, bfs, printParts, readFile, timeFunction
 
 @timeFunction
 def main():
-    pts = [tuple(ints(l)) for l in readFile(toList=False) if l]
+    pts = [tuple(map(int, l.split(","))) for l in readFile(toList=False) if l]
     area = lambda a, b: (abs(a[0] - b[0]) + 1) * (abs(a[1] - b[1]) + 1)
 
     # compress coordinates (odd indices are corner rows/cols, even ones the gaps between), with a padding ring

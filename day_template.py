@@ -1,4 +1,4 @@
-from utils import DIRS4, Grid, bfs, blocks, ints, printParts, readFile, readRaw, timeFunction
+from utils import DIRS4, Grid, bfs, printParts, readFile, readRaw, timeFunction
 
 @timeFunction
 def main():

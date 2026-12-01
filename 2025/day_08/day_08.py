@@ -1,13 +1,13 @@
 from collections import Counter
 from itertools import combinations
 from math import prod
-from utils import UnionFind, ints, printParts, readFile, timeFunction
+from utils import UnionFind, printParts, readFile, timeFunction
 
 PAIRS = 1000
 
 @timeFunction
 def main():
-    pts = [tuple(ints(l)) for l in readFile(toList=False) if l]
+    pts = [tuple(map(int, l.split(","))) for l in readFile(toList=False) if l]
     pairs = sorted(combinations(range(len(pts)), 2), key=lambda p: sum((a - b) ** 2 for a, b in zip(pts[p[0]], pts[p[1]])))
     uf = UnionFind(len(pts))
     for k, (i, j) in enumerate(pairs, 1):

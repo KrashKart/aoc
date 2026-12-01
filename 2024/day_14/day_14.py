@@ -1,12 +1,13 @@
+import re
 from math import prod
 from statistics import pvariance
-from utils import crt, ints, printParts, readFile, timeFunction
+from utils import crt, printParts, readFile, timeFunction
 
 W, H = 101, 103
 
 @timeFunction
 def main():
-    bots = [ints(l) for l in readFile(toList=False) if l]
+    bots = [[*map(int, re.findall(r"-?\d+", l))] for l in readFile(toList=False) if l]
     quads = [0] * 4
     for px, py, vx, vy in bots:
         x, y = (px + 100 * vx) % W, (py + 100 * vy) % H

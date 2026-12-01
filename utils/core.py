@@ -9,7 +9,6 @@ from operator import sub
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-_INT_RE = re.compile(r"-?\d+")
 _DAY_RE = re.compile(r"\d+")
 
 def infer_year():
@@ -46,14 +45,6 @@ def readFile(day=None, year=None, splitOn="", toStrip=True, toList=True, name=No
 def readRaw(day=None, year=None, name=None):
     """Return the whole input file as one string without the trailing newline."""
     return _source(day, year, name).read_text(encoding="utf-8-sig").rstrip("\n")
-
-def blocks(text):
-    """Split text into the chunks separated by blank lines."""
-    return text.split("\n\n")
-
-def ints(s):
-    """Return every (possibly negative) integer in string s."""
-    return list(map(int, _INT_RE.findall(s)))
 
 def windows(seq, n):
     """Iterate over every length-n sliding window of a sliceable seq, as tuples."""

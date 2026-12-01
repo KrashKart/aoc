@@ -1,13 +1,13 @@
 from functools import cmp_to_key
-from utils import blocks, ints, printParts, readRaw, timeFunction
+from utils import printParts, readRaw, timeFunction
 
 @timeFunction
 def main():
-    r, u = blocks(readRaw())
-    rules = {tuple(ints(l)) for l in r.splitlines()}
+    r, u = readRaw().split("\n\n")
+    rules = {tuple(map(int, l.split("|"))) for l in r.splitlines()}
     key = cmp_to_key(lambda a, b: -1 if (a, b) in rules else (b, a) in rules)
     one = two = 0
-    for up in map(ints, u.splitlines()):
+    for up in ([*map(int, l.split(","))] for l in u.splitlines()):
         s = sorted(up, key=key)
         if s == up:
             one += up[len(up) // 2]

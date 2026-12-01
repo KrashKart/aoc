@@ -1,5 +1,5 @@
 from collections import Counter
-from utils import ints, printParts, readRaw, timeFunction
+from utils import printParts, readRaw, timeFunction
 
 def blink(c):
     out = Counter()
@@ -16,7 +16,7 @@ def blink(c):
 
 @timeFunction
 def main():
-    c = Counter(ints(readRaw()))
+    c = Counter(map(int, readRaw().split()))
     for i in range(75):
         if i == 25:
             one = c.total()

@@ -1,4 +1,5 @@
-from utils import ints, printParts, readRaw, timeFunction
+import re
+from utils import printParts, readRaw, timeFunction
 
 def run(prog, a, b, c):
     ip, out = 0, []
@@ -21,7 +22,7 @@ def run(prog, a, b, c):
 
 @timeFunction
 def main():
-    a, b, c, *prog = ints(readRaw())
+    a, b, c, *prog = map(int, re.findall(r"\d+", readRaw()))
     # each loop prints one digit then shifts A right 3 bits, so build A 3 bits at a time from the last output
     cands = [0]
     for k in range(len(prog) - 1, -1, -1):

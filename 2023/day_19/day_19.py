@@ -1,5 +1,5 @@
 from math import prod
-from utils import ints, printParts, readFile, timeFunction
+from utils import printParts, readFile, timeFunction
 
 @timeFunction
 def main():
@@ -9,7 +9,7 @@ def main():
             name, rest = line[:-1].split("{")
             *rules, last = rest.split(",")
             flows[name] = ([(r[0], r[1], int(r[2:(c := r.index(":"))]), r[c + 1:]) for r in rules], last)
-    parts = [dict(zip("xmas", ints(l))) for l in readFile(toList=False, name="parts") if l]
+    parts = [{kv[0]: int(kv[2:]) for kv in l[1:-1].split(",")} for l in readFile(toList=False, name="parts") if l]
 
     def accepted(p):
         cur = "in"

@@ -1,4 +1,5 @@
-from utils import blocks, ints, printParts, readRaw, timeFunction
+import re
+from utils import printParts, readRaw, timeFunction
 
 def tokens(ax, ay, bx, by, px, py):
     # Cramer's rule; only whole non-negative presses count
@@ -10,7 +11,7 @@ def tokens(ax, ay, bx, by, px, py):
 
 @timeFunction
 def main():
-    ms = [ints(b) for b in blocks(readRaw())]
+    ms = [[*map(int, re.findall(r"\d+", b))] for b in readRaw().split("\n\n")]
     off = 10_000_000_000_000
     printParts(sum(tokens(*m) for m in ms), sum(tokens(*m[:4], m[4] + off, m[5] + off) for m in ms))
 

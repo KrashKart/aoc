@@ -1,11 +1,11 @@
 import numpy as np
-from utils import ints, printParts, readRaw, timeFunction
+from utils import printParts, readRaw, timeFunction
 
 M, B = 0xFFFFFF, 19
 
 @timeFunction
 def main():
-    s = np.array(ints(readRaw()), dtype=np.int64)
+    s = np.array([*map(int, readRaw().split())], dtype=np.int64)
     n = len(s)
     prices = np.empty((2001, n), dtype=np.int64)
     for i in range(2001):

@@ -1,4 +1,4 @@
-from utils import blocks, printParts, readRaw, timeFunction, transpose
+from utils import printParts, readRaw, timeFunction, transpose
 
 def mirror(rows, smudges):
     for i in range(1, len(rows)):
@@ -11,7 +11,7 @@ def score(p, smudges):
 
 @timeFunction
 def main():
-    pats = [b.splitlines() for b in blocks(readRaw())]
+    pats = [b.splitlines() for b in readRaw().split("\n\n")]
     printParts(sum(score(p, 0) for p in pats), sum(score(p, 1) for p in pats))
 
 if __name__ == "__main__":

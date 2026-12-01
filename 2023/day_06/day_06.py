@@ -1,5 +1,5 @@
 from math import prod
-from utils import bisect_pred, ints, printParts, readFile, timeFunction
+from utils import bisect_pred, printParts, readFile, timeFunction
 
 def ways(t, d):
     # distance i*(t-i) rises until t/2, so find the first winning hold time and mirror it
@@ -7,10 +7,10 @@ def ways(t, d):
 
 @timeFunction
 def main():
-    l = readFile(toList=False)
-    times, dists = map(ints, l)
+    l = [r.split() for r in readFile(toList=False)]
+    times, dists = ([*map(int, r)] for r in l)
     one = prod(map(ways, times, dists))
-    two = ways(*(int("".join(map(str, ints(r)))) for r in l))
+    two = ways(*(int("".join(r)) for r in l))
     printParts(one, two)
 
 if __name__ == "__main__":

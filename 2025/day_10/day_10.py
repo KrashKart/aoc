@@ -1,7 +1,7 @@
 from collections import defaultdict
 from functools import cache
 from math import inf
-from utils import ints, printParts, readFile, timeFunction
+from utils import printParts, readFile, timeFunction
 
 def machine(lights, buttons, jolts):
     n = len(jolts)
@@ -37,7 +37,8 @@ def main():
     for line in readFile(toList=False):
         if line:
             toks = line.split()
-            a, b = machine(toks[0][1:-1], [ints(t) for t in toks[1:-1]], ints(toks[-1]))
+            nums = [[*map(int, t[1:-1].split(","))] for t in toks[1:]]
+            a, b = machine(toks[0][1:-1], nums[:-1], nums[-1])
             one, two = one + a, two + b
     printParts(one, two)
 

@@ -1,8 +1,8 @@
-from utils import ints, printParts, readFile, timeFunction
+from utils import printParts, readFile, timeFunction
 
 @timeFunction
 def main():
-    bricks = sorted((ints(l) for l in readFile(toList=False) if l), key=lambda b: b[2])
+    bricks = sorted(([*map(int, l.replace("~", ",").split(","))] for l in readFile(toList=False) if l), key=lambda b: b[2])
     top, sup = {}, []
     for i, (x1, y1, z1, x2, y2, z2) in enumerate(bricks):
         cells = [(x, y) for x in range(x1, x2 + 1) for y in range(y1, y2 + 1)]

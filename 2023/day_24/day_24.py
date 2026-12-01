@@ -1,5 +1,5 @@
 from itertools import combinations
-from utils import ints, printParts, readFile, solve_linear, timeFunction
+from utils import printParts, readFile, solve_linear, timeFunction
 
 LO, HI = 200000000000000, 400000000000000
 
@@ -21,7 +21,7 @@ def crossmat(b):
 
 @timeFunction
 def main():
-    hails = [ints(l) for l in readFile(toList=False) if l]
+    hails = [[*map(int, l.replace("@", ",").split(","))] for l in readFile(toList=False) if l]
     one = sum(crosses(a, b) for a, b in combinations(hails, 2))
 
     # (P - p_i) x (V - v_i) = 0; differencing hail pairs cancels P x V, leaving

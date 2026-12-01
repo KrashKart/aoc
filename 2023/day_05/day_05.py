@@ -1,4 +1,4 @@
-from utils import blocks, ints, printParts, readRaw, timeFunction
+from utils import printParts, readRaw, timeFunction
 
 def lowest(rngs, maps):
     """Push half-open [lo, hi) ranges through every map, splitting them where they straddle a rule."""
@@ -22,9 +22,9 @@ def lowest(rngs, maps):
 
 @timeFunction
 def main():
-    seeds, *maps = blocks(readRaw())
-    seeds = ints(seeds)
-    maps = [[ints(l) for l in b.splitlines()[1:]] for b in maps]
+    seeds, *maps = readRaw().split("\n\n")
+    seeds = list(map(int, seeds.split()[1:]))
+    maps = [[list(map(int, l.split())) for l in b.splitlines()[1:]] for b in maps]
     one = lowest([(s, s + 1) for s in seeds], maps)
     two = lowest([(s, s + n) for s, n in zip(seeds[::2], seeds[1::2])], maps)
     printParts(one, two)

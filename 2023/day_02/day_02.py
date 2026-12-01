@@ -1,6 +1,6 @@
 import re
 from math import prod
-from utils import ints, printParts, readFile, timeFunction
+from utils import printParts, readFile, timeFunction
 
 LIMIT = {"red": 12, "green": 13, "blue": 14}
 
@@ -10,7 +10,7 @@ def main():
     for line in readFile(toList=False):
         mx = {c: max(map(int, re.findall(rf"(\d+) {c}", line)), default=0) for c in LIMIT}
         if all(mx[c] <= LIMIT[c] for c in LIMIT):
-            one += ints(line)[0]
+            one += int(line.split()[1][:-1])
         two += prod(mx.values())
     printParts(one, two)
 

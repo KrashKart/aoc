@@ -1,11 +1,11 @@
-from utils import DIRS4, bfs, bisect_pred, ints, printParts, readFile, timeFunction
+from utils import DIRS4, bfs, bisect_pred, printParts, readFile, timeFunction
 
 N, FIRST = 71, 1024
 GOAL = (N - 1, N - 1)
 
 @timeFunction
 def main():
-    falls = [tuple(ints(l)) for l in readFile(toList=False) if l]
+    falls = [tuple(map(int, l.split(","))) for l in readFile(toList=False) if l]
 
     def steps(n):
         blocked = set(falls[:n])

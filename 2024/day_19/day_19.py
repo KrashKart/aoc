@@ -1,9 +1,9 @@
 from functools import cache
-from utils import blocks, printParts, readRaw, timeFunction
+from utils import printParts, readRaw, timeFunction
 
 @timeFunction
 def main():
-    t, d = blocks(readRaw())
+    t, d = readRaw().split("\n\n")
     towels = set(t.split(", "))
     L = max(map(len, towels))
 
