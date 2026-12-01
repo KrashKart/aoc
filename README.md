@@ -7,6 +7,7 @@ My solutions for [Advent of Code](https://adventofcode.com), created by the wond
 ![2025: 24/24 stars](badges/2025.svg)  
 ![2024: 50/50 stars](badges/2024.svg)  
 ![2023: 50/50 stars](badges/2023.svg)  
+![2022: 12/50 stars](badges/2022.svg)  
 <!-- /progress -->
 
 # Completion Times by Year
@@ -15,6 +16,7 @@ My solutions for [Advent of Code](https://adventofcode.com), created by the wond
 ![2025 Part 1 and 2 completion times](badges/times_2025.png)
 ![2024 Part 1 and 2 completion times](badges/times_2024.png)
 ![2023 Part 1 and 2 completion times](badges/times_2023.png)
+![2022 Part 1 and 2 completion times](badges/times_2022.png)
 <!-- /times -->
 
 # Workflow
@@ -38,6 +40,7 @@ Each day, in order (e.g. day 3 of 2026):
 | 3. Solve | `aoc run 2026 3` | Run on the real input; submit on the site, then repeat 2–3 for part 2 |
 | 4. Finish | `aoc finish 2026 3 --fresh` | Save answers to `answers.json`, redraw that year's badge + chart, check the day |
 | 5. Redraw (optional) | `aoc readme 2026` | Run 15 min later if using `AOC_BOARD`, which AoC limits to one fetch per 15 min |
+| Any time | `aoc fetch 2026 3` | Only save answers to `answers.json` (`--force` re-requests days already complete) |
 | Any time | `aoc check` | Re-run all solutions against `answers.json` |
 | Any time | `ruff check --fix .` | Remove unused imports and sort imports |
 

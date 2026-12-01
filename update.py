@@ -2,7 +2,8 @@
 
 Usage: aoc start  [years...] [days...]   fetch the input and create day_XX.py from day_template.py
        aoc run    [years...] [days...]   run day_XX.py (each in turn); -t/--test reads test.txt, --test=test2 reads test2.txt
-       aoc finish [years...] [days...]   fetch answers.json from the solved puzzle pages, update the README, run check.py
+       aoc fetch  [years...] [days...]   fetch answers.json from the solved puzzle pages; --force re-requests complete days
+       aoc finish [years...] [days...]   aoc fetch, then update those years' README badges + charts, then run check.py
        aoc check  [years...] [days...]   check.py
        aoc readme [years...]             README badges + charts for those years
   --fresh (finish, readme): re-download the chosen years' stats pages instead of waiting out their 15-minute cache;
@@ -16,7 +17,7 @@ import shutil
 import subprocess
 import sys
 from check import check, parse_args as check_args
-from utils.api import days_in, fetch_answers, fetch_input, input_path, personal_stats, unlocked
+from utils.api import cache_note, days_in, fetch_answers, fetch_input, input_path, personal_stats, unlocked
 from utils.core import ROOT
 from utils.progress import all_years, update_readme
 
@@ -65,30 +66,43 @@ def run(jobs, test=None):
             code = max(code, subprocess.run([sys.executable, py.name], cwd=py.parent, env=env).returncode)
     return code
 
-def finish(jobs):
+def fetch(jobs, force=False):
+    """Fill answers.json from the solved puzzle pages, one status line per day; complete days are not re-requested."""
+    for y, d in jobs:
+        print(f"  {y} day {d:02}: ", end="", flush=True)
+        got = []
+        def fetching(_):
+            got.append(1)
+            print(f"fetching /{y}/day/{d}... ", end="", flush=True)
+        a = fetch_answers(y, [d], force, fetching).get(f"{d:02}", [None, None])
+        two = "no part 2 (last day)" if d == days_in(y) else f"part 2 = {a[1]}" if a[1] else "part 2 not solved yet"
+        print(("" if got else "already saved: ") + ("not solved yet" if a[0] is None else f"part 1 = {a[0]}, {two}"))
+
+def finish(jobs, fresh=False):
     years = sorted({y for y, _ in jobs})
-    for y in years:
-        ds = [d for yy, d in jobs if yy == y]
-        ans = fetch_answers(y, ds)
-        for d in ds:
-            print(f"{y} day {d:02}: answers {ans.get(f'{d:02}', [None, None])}")
-    print("\nREADME badges + charts")
+    print(f"[1/{3 + fresh}] Answers -> answers.json")
+    fetch(jobs)
+    if fresh:
+        print("\n[2/4] Stats pages (--fresh)")
+        refresh(years)
+    print(f"\n[{2 + fresh}/{3 + fresh}] README badges + charts ({', '.join(map(str, years))})")
     update_readme(years)
-    print()
-    passed, n = check(years, {d for _, d in jobs})
+    print(f"\n[{3 + fresh}/{3 + fresh}] Check")
+    passed, n = check(years, {d for _, d in jobs}, "  ")
     return passed < n
 
 def refresh(years):
     """Re-download your stats pages unless fetched in the last FRESH_AGE seconds (the private board keeps its 15 minutes)."""
     for y in years:
+        print(f"  {y}: stats page {cache_note(f'self_{y}.html', FRESH_AGE)}", flush=True)
         personal_stats(y, FRESH_AGE)
 
 def cli():
     cmd, *rest = sys.argv[1:] or [""]
-    cmd, fresh = cmd.lstrip("-"), "--fresh" in rest
+    cmd, fresh, force = cmd.lstrip("-"), "--fresh" in rest, "--force" in rest
     # --test / -t reads test.txt, --test=test2 reads test2.txt
     test = next((a.partition("=")[2] or "test" for a in rest if a in ("-t", "--test") or a.startswith("--test=")), None)
-    rest = [a for a in rest if a not in ("--fresh", "-t", "--test") and not a.startswith("--test=")]
+    rest = [a for a in rest if a not in ("--fresh", "--force", "-t", "--test") and not a.startswith("--test=")]
     try:
         match cmd:
             case "check":
@@ -99,13 +113,13 @@ def cli():
                 if fresh:
                     refresh(years)
                 update_readme(years)
-            case "start" | "run" | "finish":
+            case "start" | "run" | "finish" | "fetch":
                 if not (jobs := parse_args(rest)):
                     sys.exit("nothing unlocked to do")
                 if cmd == "finish":
-                    if fresh:
-                        refresh({y for y, _ in jobs})
-                    sys.exit(finish(jobs))
+                    sys.exit(finish(jobs, fresh))
+                if cmd == "fetch":
+                    return fetch(jobs, force)
                 if cmd == "run":
                     sys.exit(run(jobs, test))
                 for job in jobs:

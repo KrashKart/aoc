@@ -6,7 +6,7 @@ set, else from your self page, where anything over 24h has no time and shows as 
 CLI: python -m utils.progress
 """
 import re
-from .api import _config, days_in, personal_stats, private_leaderboard, star_times, unlocked
+from .api import _config, cache_note, days_in, personal_stats, private_leaderboard, star_times, unlocked
 from .core import ROOT
 lazy from .plot import plot_parts
 
@@ -73,7 +73,10 @@ def update_readme(years=None):
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
     badges, charts = _block_lines(text, "progress"), _block_lines(text, "times")
+    board = _config("AOC_BOARD", False)
     for y in years:
+        print(f"  {y}: stats page {cache_note(f'self_{y}.html')}"
+              + (f", private board {cache_note(f'private_{y}_{board}.json')}" if board else ""), flush=True)
         (BADGES / f"{y}.svg").write_text(badge_svg(y, *(s := stars(y))), encoding="utf-8")
         badges[y] = f"![{y}: {2 * s[0] + s[1]}/{s[3]} stars](badges/{y}.svg)  "
         print(f"  {y}: {s[0]} gold, {s[1]} silver, {2 * s[0] + s[1]}/{s[2]} unlocked, {s[3]} total", flush=True)
@@ -83,6 +86,7 @@ def update_readme(years=None):
     join = lambda lines: "\n".join(lines[y] for y in sorted(lines, reverse=True))
     text = _set_block(text, "progress", join(badges), "Progress by Year")
     readme.write_text(_set_block(text, "times", join(charts), "Completion Times by Year"), encoding="utf-8")
+    print(f"  README.md: updated {', '.join(map(str, years)) or 'nothing'}; other years left as they were", flush=True)
 
 def main():
     try:

@@ -72,6 +72,13 @@ def _cached(name, path, max_age, auth=True):
     f.write_text(body, encoding="utf-8", newline="")
     return body
 
+def cache_note(name, max_age=BOARD_AGE):
+    """Describe, before the fetch, whether _cached(name, ..., max_age) will reuse CACHE/name or download it."""
+    f = CACHE / name
+    if f.exists() and (age := time.time() - f.stat().st_mtime) < max_age:
+        return f"cached {age // 60:.0f}m ago, refreshes in {(max_age - age) // 60 + 1:.0f}m"
+    return "downloading"
+
 def _secs(tok):
     if m := _TIME_RE.fullmatch(tok):
         h, mi, s = map(int, m.groups())

@@ -1,6 +1,6 @@
-from utils import DIRS4, Grid, bfs, printParts, readFile, readRaw, timeFunction
 from collections import Counter, defaultdict
 from math import prod
+from utils import printParts, readFile, timeFunction
 
 @timeFunction
 def main():

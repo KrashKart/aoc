@@ -1,9 +1,9 @@
-from utils import DIRMAP, printParts, readRaw, timeFunction
+from utils import DIRMAP, printParts, readFile, timeFunction
 
 WIDEN = str.maketrans({"#": "##", ".": "..", "O": "[]", "@": "@."})
 
 def gps(rows, moves):
-    grid = {(x, y): c for y, r in enumerate(rows.splitlines()) for x, c in enumerate(r)}
+    grid = {(x, y): c for y, r in enumerate(rows) for x, c in enumerate(r)}
     pos = next(p for p, c in grid.items() if c == "@")
     for m in moves:
         dx, dy = DIRMAP[m]
@@ -28,9 +28,9 @@ def gps(rows, moves):
 
 @timeFunction
 def main():
-    rows, moves = readRaw().split("\n\n")
-    moves = moves.replace("\n", "")
-    printParts(gps(rows, moves), gps(rows.translate(WIDEN), moves))
+    rows, moves = readFile(inBlocks=True, toList=False)
+    moves = "".join(moves)
+    printParts(gps(rows, moves), gps([r.translate(WIDEN) for r in rows], moves))
 
 if __name__ == "__main__":
     main()

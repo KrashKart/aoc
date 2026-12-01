@@ -28,23 +28,36 @@ def _source(day, year, name):
     """input_path, with the test file chosen by `aoc run --test` (AOC_TEST) in place of the real input."""
     return input_path(day, year, name or os.environ.get("AOC_TEST"))
 
-def readFile(day=None, year=None, splitOn="", toStrip=True, toList=True, name=None):
-    """Read an input file into a list of lines.
-
-    day/year/name: pick the file (see input_path); `aoc run -t` reads test.txt instead.
-    toStrip: strip each line. splitOn: split each line on this string (r"\\w" splits on any whitespace).
-    toList: turn each unsplit line into a list of characters.
-    """
-    lines = _source(day, year, name).read_text(encoding="utf-8-sig").splitlines()
+def _parse(lines, splitOn, toStrip, toList):
     if toStrip:
         lines = [l.strip() for l in lines]
     if splitOn:
         return [l.split() for l in lines] if splitOn == r"\w" else [l.split(splitOn) for l in lines]
     return [list(l) for l in lines] if toList else lines
 
+def readFile(day=None, year=None, splitOn="", toStrip=True, toList=True, name=None, inBlocks=False):
+    """Read an input file into a list of lines.
+
+    day/year/name: pick the file (see input_path); `aoc run -t` reads test.txt instead.
+    toStrip: strip each line. splitOn: split each line on this string (r"\\w" splits on any whitespace).
+    toList: turn each unsplit line into a list of characters.
+    inBlocks: split on blank lines first and return one list of lines per block.
+    """
+    text = _source(day, year, name).read_text(encoding="utf-8-sig")
+    if inBlocks:
+        return [_parse(b.splitlines(), splitOn, toStrip, toList) for b in text.rstrip("\n").split("\n\n")]
+    return _parse(text.splitlines(), splitOn, toStrip, toList)
+
 def readRaw(day=None, year=None, name=None):
     """Return the whole input file as one string without the trailing newline."""
     return _source(day, year, name).read_text(encoding="utf-8-sig").rstrip("\n")
+
+def rmap(f, x):
+    """Apply map to all nested structures recursively.
+    """
+    if not isinstance(x, (list, tuple)):
+        return f(x)
+    return [rmap(f, v) for v in x]
 
 def windows(seq, n):
     """Iterate over every length-n sliding window of a sliceable seq, as tuples."""

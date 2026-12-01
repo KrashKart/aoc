@@ -1,11 +1,11 @@
 from collections import defaultdict
-from utils import printParts, readRaw, timeFunction
+from utils import printParts, readFile, timeFunction
 
 @timeFunction
 def main():
-    init, gl = readRaw().split("\n\n")
-    vals = {k: int(v) for k, v in (l.split(": ") for l in init.splitlines())}
-    gates = {c: (a, op, b) for a, op, b, _, c in map(str.split, gl.splitlines())}
+    init, gl = readFile(inBlocks=True, toList=False)
+    vals = {k: int(v) for k, v in (l.split(": ") for l in init)}
+    gates = {c: (a, op, b) for a, op, b, _, c in map(str.split, gl)}
 
     def val(w):
         if w not in vals:
