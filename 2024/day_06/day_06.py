@@ -1,10 +1,9 @@
-from utils import Grid, printParts, readRaw, timeFunction
+from utils import flat, printParts, readFile, timeFunction
 
 @timeFunction
 def main():
-    g = Grid.from_chars(readRaw())
-    d, w, n = g.data, g.w, len(g.data)
-    start = g.idx(*g.find("^"))
+    d, w, _ = flat(readFile())
+    n, start = len(d), d.index(b"^")
     # DIRS4 order (right, down, left, up) as flat offsets, each with a test that the step stays on the grid
     steps = ((1, lambda i: (i + 1) % w), (w, lambda i: i + w < n), (-1, lambda i: i % w), (-w, lambda i: i >= w))
 

@@ -38,7 +38,7 @@ Each day, in order (e.g. day 3 of 2026):
 | 1. Unlock | `aoc start 2026 3` | Fetch the input, create `day_XX.py` from the template |
 | 2. Example | `aoc run 2026 3 -t` | Run on the example pasted into `test.txt` (`--test=test2` for `test2.txt`); compare with the puzzle's answer |
 | 3. Solve | `aoc run 2026 3` | Run on the real input; submit on the site, then repeat 2–3 for part 2 |
-| 4. Finish | `aoc finish 2026 3 --fresh` | Save answers to `answers.json`, redraw that year's badge + chart, check the day |
+| 4. Finish | `aoc finish 2026 3 --fresh` | Save answers to `answers.json`, check the day, and only if it passes redraw that year's badge + chart |
 | 5. Redraw (optional) | `aoc readme 2026` | Run 15 min later if using `AOC_BOARD`, which AoC limits to one fetch per 15 min |
 | Any time | `aoc fetch 2026 3` | Only save answers to `answers.json` (`--force` re-requests days already complete) |
 | Any time | `aoc check` | Re-run all solutions against `answers.json` |

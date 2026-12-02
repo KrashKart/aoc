@@ -1,10 +1,10 @@
-from utils import Grid, dijkstra, printParts, readRaw, timeFunction
+from utils import dijkstra, flat, printParts, readFile, timeFunction
 
 AXES = (((1, 0), (-1, 0)), ((0, 1), (0, -1)))
 
 def least_heat(g, lo, hi):
     # state (x, y, axis last moved on); each move turns onto the other axis and goes lo..hi cells
-    w, h, data = g.w, g.h, g.data
+    data, w, h = g
 
     def nb(u):
         x, y, a = u
@@ -26,7 +26,7 @@ def least_heat(g, lo, hi):
 
 @timeFunction
 def main():
-    g = Grid.from_digits(readRaw())
+    g = flat(readFile(), digits=True)
     printParts(least_heat(g, 1, 3), least_heat(g, 4, 10))
 
 if __name__ == "__main__":

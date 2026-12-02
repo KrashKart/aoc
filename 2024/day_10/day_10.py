@@ -1,9 +1,9 @@
-from utils import Grid, printParts, readRaw, timeFunction
+from utils import flat, nbr4_fn, printParts, readFile, timeFunction
 
 @timeFunction
 def main():
-    g = Grid.from_digits(readRaw())
-    d, n, nb = g.data, len(g.data), g.nbr4_fn()
+    d, w, _ = flat(readFile(), digits=True)
+    n, nb = len(d), nbr4_fn(d, w)
     # sweep from height 9 down so every uphill neighbour is finished before its predecessor
     peaks, paths = [set() for _ in range(n)], [0] * n
     for i in sorted(range(n), key=lambda i: -d[i]):

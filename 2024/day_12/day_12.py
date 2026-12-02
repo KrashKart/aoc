@@ -1,12 +1,12 @@
-from utils import DIRS4, Grid, components, printParts, readRaw, timeFunction
+from utils import DIRS4, components, flat, nbr4_fn, printParts, readFile, timeFunction
 
 @timeFunction
 def main():
-    g = Grid.from_chars(readRaw())
-    d, nb = g.data, g.nbr4_fn()
+    d, w, _ = flat(readFile())
+    nb = nbr4_fn(d, w)
     one = two = 0
     for comp in components(range(len(d)), lambda i: (j for j in nb(i) if d[j] == d[i])):
-        s = {g.xy(i) for i in comp}
+        s = {(i % w, i // w) for i in comp}
         per = corners = 0
         for x, y in s:
             for k, (ax, ay) in enumerate(DIRS4):

@@ -1,5 +1,5 @@
 from itertools import combinations, pairwise
-from utils import Grid, bfs, printParts, readFile, timeFunction
+from utils import bfs, nbr4_fn, printParts, readFile, timeFunction
 
 @timeFunction
 def main():
@@ -10,12 +10,12 @@ def main():
     xs, ys = sorted({x for x, _ in pts}), sorted({y for _, y in pts})
     X, Y = {x: 2 * i + 1 for i, x in enumerate(xs)}, {y: 2 * i + 1 for i, y in enumerate(ys)}
     W, H = 2 * len(xs) + 1, 2 * len(ys) + 1
-    g = Grid.blank(W, H, 0, "B")
+    g = bytearray(W * H)
     for (x1, y1), (x2, y2) in pairwise(pts + pts[:1]):
         for cy in range(min(Y[y1], Y[y2]), max(Y[y1], Y[y2]) + 1):
             for cx in range(min(X[x1], X[x2]), max(X[x1], X[x2]) + 1):
-                g.set(cx, cy, 1)
-    outside = bfs(0, g.nbr4_fn((1,)))
+                g[cy * W + cx] = 1
+    outside = bfs(0, nbr4_fn(g, W, (1,)))
 
     # P[y][x] = outside cells in the compressed rectangle [0, x) x [0, y)
     P = [[0] * (W + 1) for _ in range(H + 1)]

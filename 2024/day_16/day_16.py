@@ -1,11 +1,10 @@
-from utils import Grid, dijkstra_all, on_shortest_paths, printParts, readRaw, timeFunction
+from utils import dijkstra_all, flat, on_shortest_paths, printParts, readFile, timeFunction
 
 @timeFunction
 def main():
-    g = Grid.from_chars(readRaw())
-    d, wall = g.data, ord("#")
-    si, ei = g.idx(*g.find("S")), g.idx(*g.find("E"))
-    off = (1, g.w, -1, -g.w)
+    d, w, _ = flat(readFile())
+    wall, si, ei = ord("#"), d.index(b"S"), d.index(b"E")
+    off = (1, w, -1, -w)
 
     def nb(u):
         # state (flat index, facing); facing indexes off, same order as DIRS4

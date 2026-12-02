@@ -67,8 +67,10 @@ def parse_args(args):
     return years or sorted(p.name for p in ROOT.iterdir() if p.is_dir() and p.name.isdigit()), days
 
 def check(years, days=(), indent=""):
-    """Run the chosen solutions in parallel, printing each result in order as it is ready; returns (passed, total)."""
-    jobs = []
+    """Run the chosen solutions in parallel, printing each result in order as it is ready.
+
+    Returns (passed, total, set of years with a failing day)."""
+    jobs, bad = [], set()
     for y in map(str, years):
         f = ROOT / y / "answers.json"
         answers = json.loads(f.read_text(encoding="utf-8-sig")) if f.exists() else {}
@@ -83,16 +85,17 @@ def check(years, days=(), indent=""):
             line = f"{year} day {day}: {status}{detail}"
             if status != "ok":
                 fails.append(line)
+                bad.add(int(year))
             print(f"{indent}{(green if status == 'ok' else red)(f'[{i}/{n}] {line}')}", flush=True)
     print(f"{indent}{(red if fails else green)(f'{n - len(fails)}/{n} passed')}")
     if fails:
         print(f"{indent}{red(f'{len(fails)} failed:')}")
         for line in fails:
             print(f"{indent}  {red(line)}")
-    return n - len(fails), n
+    return n - len(fails), n, bad
 
 def main():
-    passed, total = check(*parse_args(sys.argv[1:]))
+    passed, total, _ = check(*parse_args(sys.argv[1:]))
     sys.exit(passed < total)
 
 if __name__ == "__main__":

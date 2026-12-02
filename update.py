@@ -3,7 +3,7 @@
 Usage: aoc start  [years...] [days...]   fetch the input and create day_XX.py from day_template.py
        aoc run    [years...] [days...]   run day_XX.py (each in turn); -t/--test reads test.txt, --test=test2 reads test2.txt
        aoc fetch  [years...] [days...]   fetch answers.json from the solved puzzle pages; --force re-requests complete days
-       aoc finish [years...] [days...]   aoc fetch, then update those years' README badges + charts, then run check.py
+       aoc finish [years...] [days...]   aoc fetch, run check.py, then update the README badges + charts of years that passed
        aoc check  [years...] [days...]   check.py
        aoc readme [years...]             README badges + charts for those years
   --fresh (finish, readme): re-download the chosen years' stats pages instead of waiting out their 15-minute cache;
@@ -79,16 +79,21 @@ def fetch(jobs, force=False):
         print(("" if got else "already saved: ") + ("not solved yet" if a[0] is None else f"part 1 = {a[0]}, {two}"))
 
 def finish(jobs, fresh=False):
-    years = sorted({y for y, _ in jobs})
-    print(f"[1/{3 + fresh}] Answers -> answers.json")
+    """Fetch answers, check them, then update the README only for years whose checked days all passed."""
+    years, steps = sorted({y for y, _ in jobs}), 3 + fresh
+    print(f"[1/{steps}] Answers -> answers.json")
     fetch(jobs)
-    if fresh:
-        print("\n[2/4] Stats pages (--fresh)")
-        refresh(years)
-    print(f"\n[{2 + fresh}/{3 + fresh}] README badges + charts ({', '.join(map(str, years))})")
-    update_readme(years)
-    print(f"\n[{3 + fresh}/{3 + fresh}] Check")
-    passed, n = check(years, {d for _, d in jobs}, "  ")
+    print(f"\n[2/{steps}] Check")
+    passed, n, bad = check(years, {d for _, d in jobs}, "  ")
+    good = [y for y in years if y not in bad]
+    if fresh and good:
+        print(f"\n[3/{steps}] Stats pages (--fresh)")
+        refresh(good)
+    print(f"\n[{steps}/{steps}] README badges + charts")
+    if bad:
+        print(f"  skipping {', '.join(map(str, sorted(bad)))}: check failed, fix it and run aoc finish again")
+    if good:
+        update_readme(good)
     return passed < n
 
 def refresh(years):
@@ -106,7 +111,7 @@ def cli():
     try:
         match cmd:
             case "check":
-                passed, n = check(*check_args(rest))
+                passed, n, _ = check(*check_args(rest))
                 sys.exit(passed < n)
             case "readme":
                 years = sorted({y for y, _ in parse_args(rest)})

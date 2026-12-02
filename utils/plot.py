@@ -67,20 +67,6 @@ def plot_ranks(ranks, title="Ranks", out=None):
     ax.set_ylabel("Rank")
     _finish(ax, title, out)
 
-def plot_grid(grid, cmap="viridis", title=None, out=None):
-    """Show a Grid as an image; char grids get one colour per distinct character."""
-    vals = list(grid.data)
-    if grid.is_char:
-        codes = {c: i for i, c in enumerate(sorted(set(vals)))}
-        vals = [codes[v] for v in vals]
-    fig, ax = plt.subplots()
-    im = ax.imshow([vals[y * grid.w:(y + 1) * grid.w] for y in range(grid.h)], cmap=cmap, interpolation="nearest")
-    if grid.is_char:
-        cb = fig.colorbar(im, ticks=list(codes.values()))
-        cb.ax.set_yticklabels([repr(chr(c)) for c in codes])
-    ax.set_title(title or "")
-    _show(fig, out)
-
 def plot_points(points, path=None, title=None, out=None):
     """Scatter (x, y) points with y pointing down like AoC grids; path is an optional ordered list of points to draw."""
     fig, ax = plt.subplots()
