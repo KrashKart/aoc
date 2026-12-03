@@ -1,4 +1,4 @@
-from utils import DIRS4, bfs, printParts, readFile, readRaw, timeFunction, in_bounds
+from utils import printParts, readFile, timeFunction
 
 @timeFunction
 def main():
