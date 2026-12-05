@@ -3,19 +3,22 @@ from graphlib import TopologicalSorter
 from heapq import heappop, heappush
 from math import inf
 
-def bfs(start, neighbours, goal=None):
-    """Unweighted shortest distances from start; neighbours(node) yields adjacent nodes.
+def bfs(start, neighbours, goal=None, max_depth=None) -> dict:
+    """Unweighted shortest distances from start
+    neighbours(node) -> node' is a generator lambda that yields adjacent nodes given a node
 
-    Returns {node: distance}, stopping as soon as goal is reached.
+    Returns {node: distance}, stopping as soon as goal is reached; nodes at max_depth are not expanded.
     """
     dist = {start: 0}
     q = deque((start,))
     pop, push = q.popleft, q.append
+    lim = inf if max_depth is None else max_depth
     while q:
         u = pop()
         if u == goal:
             break
-        d = dist[u] + 1
+        if (d := dist[u] + 1) > lim:
+            break
         for v in neighbours(u):
             if v not in dist:
                 dist[v] = d
